@@ -1,0 +1,24 @@
+[project]
+name = "form-digitizer"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "cruqza", email = "mugendierickson@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "google-genai>=3.6.1",
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "openpyxl>=3.1.5",
+    "pymupdf>=2.1",
+    "pyyaml>=6.0.4",
+]
+
+[project.scripts]
+form-digitizer = "form_digitizer:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"

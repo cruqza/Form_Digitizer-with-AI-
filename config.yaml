@@ -1,0 +1,53 @@
+# ------------------------------------------------------------------
+# Form Digitizer config: edit the FIELDS to match your paper form.
+# One row in Excel = one scanned form. One column = one field.
+# ------------------------------------------------------------------
+
+model: gemini-3.8-flash        # free-tier model; swap later for a paid one
+requests_per_minute: 8         # stay under your free-tier RPM (see AI Studio > Rate limits)
+confidence_threshold: 0.80     # below this, the cell is flagged yellow for review
+max_image_side: 2000           # px; larger photos are shrunk before upload
+
+form_description: >
+  A handwritten paper record form. Fill in the description of your real form
+  here (what it is, who fills it, any abbreviations used) to help the AI read it.
+
+fields:
+  - name: date
+    type: date                 # text | number | integer | date | choice
+    description: Date written at the top of the form
+    required: true
+
+  - name: customer_name
+    type: text
+    description: Full name of the customer
+    required: true
+
+  - name: phone
+    type: text
+    description: Phone number, digits only (Kenyan format e.g. 0712345678)
+    pattern: '^(\+?254|0)[17]\d{8}$'
+
+  - name: item
+    type: text
+    description: Item or service recorded
+
+  - name: quantity
+    type: integer
+    description: Quantity
+    min: 0
+    max: 10000
+
+  - name: amount_kes
+    type: number
+    description: Total amount in Kenyan shillings, no commas
+    min: 0
+
+  - name: payment_method
+    type: choice
+    description: How it was paid
+    choices: [Cash, M-Pesa, Bank, Credit]
+
+  - name: notes
+    type: text
+    description: Any remarks written at the bottom
