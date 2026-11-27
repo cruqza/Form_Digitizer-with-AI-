@@ -43,7 +43,7 @@ YELLOW = PatternFill("solid", fgColor="FFF2CC")   # low confidence
 RED = PatternFill("solid", fgColor="F8CBAD")      # invalid / missing
 HEADER = PatternFill("solid", fgColor="1F4E78")
 
-# ------------------------------------------------------------------ 1. ingest
+# ----------------------------------------------------------------------------------------- ingest
 @dataclass
 class Page:
     source: str          # file name (+ page number for PDFs)
@@ -71,7 +71,7 @@ def load_pages(folder: Path) -> list[Page]:
     return pages
 
 
-# -------------------------------------------------------------- 2. preprocess
+# ------------------------------------------------------------------------------------------- preprocess
 def deskew(gray: np.ndarray) -> np.ndarray:
     """Straighten a slightly tilted scan (only corrects small angles)."""
     inv = cv2.bitwise_not(gray)
@@ -111,7 +111,7 @@ def to_jpeg_bytes(gray: np.ndarray) -> bytes:
     return buf.tobytes()
 
 
-# ----------------------------------------------------------------- 3. extract
+# ----------------------------------------------------------------------------------------------extract
 def build_schema(fields: list[dict]) -> dict:
     """JSON schema: every field -> {value, confidence}. Flat on purpose
     (Gemini rejects schemas that are too deep or branchy)."""
@@ -226,7 +226,7 @@ class MockExtractor:
         return out
 
 
-# ---------------------------------------------------------------- 4. validate
+# ----------------------------------------------------------------------------------------------- validate
 @dataclass
 class Cell:
     value: object
@@ -288,7 +288,7 @@ def validate(raw: dict, cfg: dict) -> dict[str, Cell]:
     return row
 
 
-# ------------------------------------------------------------------ 5. export
+# ------------------------------------------------------------------------------------- export
 def write_excel(rows: list[tuple[str, dict[str, Cell]]], cfg: dict, out: Path):
     wb = Workbook()
     ws = wb.active
@@ -331,7 +331,7 @@ def write_excel(rows: list[tuple[str, dict[str, Cell]]], cfg: dict, out: Path):
     wb.save(out)
 
 
-# -------------------------------------------------------------------- runner
+# -----------------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description="Handwritten forms -> Excel")
     ap.add_argument("folder", type=Path, help="folder of scans/photos/PDFs")
